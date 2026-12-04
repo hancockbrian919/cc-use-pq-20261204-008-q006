@@ -9,6 +9,7 @@ const usage = [
   'desk FILE submit ACTOR UTC REQUEST JSON',
   'desk FILE query ACTOR UTC JSON',
   'desk offline-verify UTC JSON',
+  'offline JSON: {publicKey,certificate,edition,scope[,successions,retirements]}',
 ].join('\n');
 
 function document(path) {
@@ -47,8 +48,10 @@ function main([file, action, actor, at, ...tail]) {
   if (file === 'offline-verify') {
     expect(action && actor && at === undefined && tail.length === 0, 'arguments', '需要核验时刻与核验材料');
     const raw = document(actor);
-    fields(raw, ['publicKey', 'certificate', 'edition', 'scope']);
-    console.log(JSON.stringify(offlineStatus(raw.publicKey, raw.certificate, raw.edition, raw.scope, utc(action))));
+    fields(raw, ['publicKey', 'certificate', 'edition', 'scope'], ['successions', 'retirements']);
+    console.log(JSON.stringify(offlineStatus(
+      raw.publicKey, raw.certificate, raw.edition, raw.scope, utc(action),
+      { successions: raw.successions ?? [], retirements: raw.retirements ?? [] })));
     return;
   }
   expect(['init', 'submit', 'query'].includes(action) && actor && at &&

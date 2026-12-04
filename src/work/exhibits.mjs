@@ -1,6 +1,7 @@
 import { liveRoom, roomBy, roomRole } from '../identity/roster.mjs';
 import { code, expect, fields, integer, ordered, text, utc } from '../trust/values.mjs';
 import { certificateBy, checkCertificate, currentState } from './certificates.mjs';
+import { issuerGate } from '../identity/issuers.mjs';
 import { declarationBy } from './declarations.mjs';
 
 function exhibitBy(db, id) {
@@ -65,6 +66,8 @@ export function exhibitCheckin(db, ctx, raw) {
     'exhibit_desk', '本工位不办理该场次');
   const verified = checkCertificate(db, ctx.actor, raw.certificate, 'showcase', ctx.at);
   expect(verified.current && raw.certificate.body.room === exhibit.room, 'exhibit_certificate', '凭证未获当前场次受理资格');
+  expect(verified.qualification.admissible, 'issuer_qualification',
+    verified.qualification.message ?? '发行资格更替窗口或提前停用不允许新受理');
   expect(!db.get('SELECT id FROM exhibit_arrivals WHERE exhibit=? AND alias=?', exhibit.id, verified.alias),
     'exhibit_duplicate', '此课内身份已经到场');
   const used = db.get('SELECT COUNT(*) AS used FROM exhibit_arrivals WHERE exhibit=?', exhibit.id).used;
@@ -82,9 +85,13 @@ export function exhibitView(db, ctx, raw) {
   const limit = integer(raw.limit ?? 25, 1, 60);
   const hits = db.all('SELECT id,desk,certificate,alias,verifier,checked FROM exhibit_arrivals ' +
     'WHERE exhibit=? AND id>? ORDER BY id LIMIT ?', exhibit.id, after, limit + 1);
-  const items = hits.slice(0, limit).map((item) => ({
-    ...item, current: currentState(db, certificateBy(db, item.certificate), ctx.at) === 'current',
-  }));
+  const items = hits.slice(0, limit).map((item) => {
+    const cert = certificateBy(db, item.certificate);
+    return {
+      ...item, current: currentState(db, cert, ctx.at) === 'current',
+      issuer: { id: cert.issuer }, qualification: issuerGate(db, cert, ctx.at),
+    };
+  });
   const { used } = db.get('SELECT COUNT(*) AS used FROM exhibit_arrivals WHERE exhibit=?', exhibit.id);
   const room = roomBy(db, exhibit.room);
   return { exhibit: exhibit.id, room: room.id, label: exhibit.label,

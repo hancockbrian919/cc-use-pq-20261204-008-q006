@@ -16,6 +16,10 @@ import { identityImpact, reviewInbox, reviewRevision } from '../review/operation
 import { certificateChain, inspectRecovery, seatHistory } from '../review/custody.mjs';
 import { decideSeatCheck, recordSeatCheck, seatRepairView } from '../ceremony/maintenance.mjs';
 import { makeKey } from '../trust/signatures.mjs';
+import {
+  approveSuccession, cancelSuccession, issuerStatusView,
+  proposeSuccession, retireIssuer, seedRootIssuer, successionView,
+} from '../identity/issuers.mjs';
 
 const actions = new Map([
   ['room', addRoom], ['person', enroll], ['admit', admit], ['remove-member', removeMember], ['bind', bindCredential],
@@ -27,12 +31,15 @@ const actions = new Map([
   ['receipt', receiptCertificate], ['revoke', revokeCertificate],
   ['exhibit', proposeExhibit], ['approve-exhibit', openExhibit], ['close-exhibit', closeExhibit],
   ['exhibit-checkin', exhibitCheckin], ['status-edition', issueEdition],
+  ['succession-start', proposeSuccession], ['succession-approve', approveSuccession],
+  ['succession-cancel', cancelSuccession], ['retire-issuer', retireIssuer],
 ]);
 const views = new Map([
   ['seat-checks', seatRepairView], ['seat-history', seatHistory], ['certificate-chain', certificateChain], ['recovery-case', inspectRecovery],
   ['room', roomView], ['person', personView], ['declaration-proof', declarationProof], ['verify', verifyView],
   ['exhibit', exhibitView], ['edition', editionView], ['review-inbox', reviewInbox],
   ['impact', identityImpact], ['revisions', reviewRevision], ['receipts', receiptView], ['my-declarations', studentView], ['material-index', lookupMaterial], ['audit', audit], ['timeline', timeline],
+  ['succession', successionView], ['issuer-status', issuerStatusView],
 ]);
 
 export class Desk {
@@ -112,7 +119,8 @@ export class Desk {
     expect(this.get('SELECT role FROM staff WHERE id=?', actor)?.role === 'admin', 'bootstrap_role', '须由初始化管理员开启台账');
     const key = makeKey();
     this.run('INSERT INTO settings VALUES(1,?,?,?,?,?)', site, at, random(), key.privateKey, key.publicKey);
-    return { site, publicKey: key.publicKey };
+    seedRootIssuer(this, at, key);
+    return { site, publicKey: key.publicKey, issuer: 'issuer-1', issuerGeneration: 1 };
   }
 
   query(actorValue, atValue, raw) {

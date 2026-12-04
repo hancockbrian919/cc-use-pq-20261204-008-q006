@@ -6,6 +6,29 @@ CREATE TABLE IF NOT EXISTS settings (
 CREATE TABLE IF NOT EXISTS staff (
   id TEXT PRIMARY KEY, role TEXT NOT NULL
 ) STRICT;
+CREATE TABLE IF NOT EXISTS issuers (
+  id TEXT PRIMARY KEY, generation INTEGER NOT NULL UNIQUE,
+  public TEXT NOT NULL, private TEXT NOT NULL, fingerprint TEXT NOT NULL UNIQUE,
+  created INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 0,
+  retired INTEGER, retire_reason TEXT, retire_by TEXT REFERENCES staff
+) STRICT;
+CREATE TABLE IF NOT EXISTS successions (
+  id TEXT PRIMARY KEY, generation INTEGER NOT NULL UNIQUE,
+  old_issuer TEXT NOT NULL REFERENCES issuers(id),
+  new_issuer TEXT NOT NULL REFERENCES issuers(id),
+  starts INTEGER NOT NULL, window_end INTEGER NOT NULL,
+  checkpoint_seq INTEGER NOT NULL, checkpoint_head TEXT NOT NULL,
+  instrument TEXT, signature TEXT,
+  proposed_by TEXT NOT NULL REFERENCES staff, proposed_at INTEGER NOT NULL,
+  approved_by TEXT REFERENCES staff, approved_at INTEGER, approval_note TEXT,
+  status TEXT NOT NULL, cancelled_at INTEGER, cancel_note TEXT
+) STRICT;
+CREATE TABLE IF NOT EXISTS issuer_retirements (
+  id TEXT PRIMARY KEY, issuer TEXT NOT NULL REFERENCES issuers(id),
+  retired_at INTEGER NOT NULL, reason TEXT NOT NULL,
+  instrument TEXT NOT NULL, signature TEXT NOT NULL,
+  decided_by TEXT NOT NULL REFERENCES staff
+) STRICT;
 CREATE TABLE IF NOT EXISTS rooms (
   id TEXT PRIMARY KEY, starts INTEGER NOT NULL, ends INTEGER NOT NULL, ttl INTEGER NOT NULL,
   title TEXT NOT NULL, closed INTEGER
@@ -64,7 +87,8 @@ CREATE TABLE IF NOT EXISTS certificates (
   id TEXT PRIMARY KEY, declaration TEXT NOT NULL UNIQUE REFERENCES declarations,
   audience TEXT NOT NULL, pseudonym TEXT NOT NULL, issued INTEGER NOT NULL,
   expires INTEGER NOT NULL, body TEXT NOT NULL, signature TEXT NOT NULL,
-  reviewed_by TEXT NOT NULL REFERENCES staff, revoked INTEGER, reason TEXT
+  reviewed_by TEXT NOT NULL REFERENCES staff, issuer TEXT NOT NULL REFERENCES issuers(id),
+  revoked INTEGER, reason TEXT
 ) STRICT;
 CREATE TABLE IF NOT EXISTS verifications (
   id TEXT PRIMARY KEY, certificate TEXT NOT NULL REFERENCES certificates,
@@ -94,7 +118,8 @@ CREATE TABLE IF NOT EXISTS seat_repairs (
 ) STRICT;
 CREATE TABLE IF NOT EXISTS status_editions (
   id TEXT PRIMARY KEY, room TEXT NOT NULL REFERENCES rooms, audience TEXT NOT NULL,
-  issued INTEGER NOT NULL, expires INTEGER NOT NULL, body TEXT NOT NULL, signature TEXT NOT NULL
+  issued INTEGER NOT NULL, expires INTEGER NOT NULL, body TEXT NOT NULL, signature TEXT NOT NULL,
+  issuer TEXT NOT NULL REFERENCES issuers(id)
 ) STRICT;
 CREATE TABLE IF NOT EXISTS events (
   seq INTEGER PRIMARY KEY, request TEXT NOT NULL UNIQUE, actor TEXT NOT NULL, at INTEGER NOT NULL,

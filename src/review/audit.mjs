@@ -35,6 +35,17 @@ function discrepancy(db) {
       'AND (h.reviewer IS NULL OR h.decided<h.opened OR h.reviewer=h.proposer OR h.opened<h.hindered)'],
     ['receipt-scope', 'SELECT v.id AS id FROM verifications v JOIN certificates c ON c.id=v.certificate ' +
       'WHERE v.audience<>c.audience OR v.checked<c.issued OR v.checked>=c.expires OR (c.revoked IS NOT NULL AND v.checked>c.revoked)'],
+    ['certificate-issuer', 'SELECT c.id AS id FROM certificates c LEFT JOIN issuers i ON i.id=c.issuer WHERE i.id IS NULL'],
+    ['edition-issuer', 'SELECT e.id AS id FROM status_editions e LEFT JOIN issuers i ON i.id=e.issuer WHERE i.id IS NULL'],
+    ['issuer-active-match', "SELECT i.id AS id FROM issuers i JOIN settings s ON s.singleton=1 " +
+      'WHERE i.active=1 AND (s.public<>i.public OR s.signing<>i.private)'],
+    ['issuer-active-count', "SELECT 'issuers' AS id WHERE (SELECT COUNT(*) FROM issuers WHERE active=1)<>1"],
+    ['succession-approval', "SELECT s.id AS id FROM successions s WHERE s.status='approved' AND (" +
+      's.instrument IS NULL OR s.signature IS NULL OR s.approved_by IS NULL OR s.approved_by=s.proposed_by OR ' +
+      "NOT EXISTS (SELECT 1 FROM staff st WHERE st.id=s.approved_by AND st.role='audit'))"],
+    ['succession-window', "SELECT id AS id FROM successions WHERE status='approved' AND window_end<=starts"],
+    ['retirement-record', 'SELECT r.id AS id FROM issuer_retirements r JOIN issuers i ON i.id=r.issuer ' +
+      'WHERE i.retired<>r.retired_at OR i.retire_by<>r.decided_by OR i.retire_reason<>r.reason'],
   ];
   return rules.flatMap(([rule, sql]) => db.all(sql + ' ORDER BY id LIMIT 100').map(({ id }) => ({ id, rule })));
 }

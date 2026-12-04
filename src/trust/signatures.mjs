@@ -36,3 +36,12 @@ export function checkSignature(key, domain, body, signature) {
   expect(verify(null, payload(domain, body), publicIdentity(key).key, bytes(signature, 64)),
     'signature', '签名与办理材料不匹配');
 }
+
+export function signatureValid(key, domain, body, signature) {
+  try {
+    checkSignature(key, domain, body, signature);
+    return true;
+  } catch {
+    return false;
+  }
+}

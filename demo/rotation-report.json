@@ -1,0 +1,545 @@
+{
+  "database": "/workspace/rotation-evidence/rotation.sqlite",
+  "kept": true,
+  "phases": {
+    "oldRegime": {
+      "certA": "issue-work-a",
+      "editionOld": "edition-east-old",
+      "oldEditionSource": {
+        "seq": 15,
+        "head": "85b7ad0d6a5832ae185cab94e4a4a03c5bf4eb881787faae9e0652082e5863c7"
+      },
+      "checkpointEarly": {
+        "seq": 16,
+        "head": "774f9d7a67a43f943bcf7010e22f16c75cd7532c2913a5ab200d2ad846cdffe2"
+      },
+      "arrivalEastOld": "arrival-east-old"
+    },
+    "westOld": {
+      "certW": "issue-work-w",
+      "arrivalWestOld": "arrival-west-old"
+    },
+    "succession": {
+      "charter": "rotation-start",
+      "oldFingerprint": "06934826e743f8274a85064261a6c88e0ce32b54130dd8ab345dade3e15fd48f",
+      "newFingerprint": "780ab52d01c9de39512ec3b7fddcf19fe88572ee1797e0d72c50115916461654",
+      "newPublicKey": "MCowBQYDK2VwAyEAVNWt5bYCP3giuhJvyfQ/wtb5TCmnQ1rN0Uh9rUvP6NA=",
+      "window": {
+        "starts": 1796364045000,
+        "ends": 1796364300000
+      },
+      "checkpoint": {
+        "seq": 29,
+        "head": "09ab0d5d35864ca5a48fe995bfb8426de6b01084f84c8f995ffb0cb6a4788365"
+      },
+      "approvedBy": "audit",
+      "approvedAt": 1796364042000
+    },
+    "newRegime": {
+      "certB": "issue-work-b",
+      "certV": "issue-work-v",
+      "editionEastNow": "edition-east-now",
+      "editionWestNow": "edition-west-now",
+      "arrivals": [
+        "arrival-east-old",
+        "arrival-west-old",
+        "arrival-transition-old",
+        "arrival-east-new",
+        "arrival-west-new"
+      ]
+    },
+    "offline": {
+      "newIssuerVerifiedViaOldRoot": "780ab52d01c9de39512ec3b7fddcf19fe88572ee1797e0d72c50115916461654",
+      "oldCounterKnownThrough": {
+        "seq": 15,
+        "head": "85b7ad0d6a5832ae185cab94e4a4a03c5bf4eb881787faae9e0652082e5863c7",
+        "issued": 1796364021000,
+        "expires": 1796364141000,
+        "entryState": "current",
+        "certificateExpires": 1796366000000
+      },
+      "staleReject": "edition_stale",
+      "forgedChainReject": "succession_chain",
+      "rogueKeyReject": "signature"
+    },
+    "retirement": {
+      "retiredAt": 1796364120000,
+      "retirement": "retire-old-issuer",
+      "affectedSites": [
+        "east",
+        "west"
+      ],
+      "affectedExhibits": [
+        {
+          "exhibit": "exhibit-east",
+          "room": "east",
+          "roomTitle": "合成课堂 east",
+          "label": "东翼合成展场",
+          "oldArrivals": 1,
+          "totalArrivals": 2,
+          "firstChecked": 1796364020000,
+          "lastChecked": 1796364020000
+        },
+        {
+          "exhibit": "exhibit-transition",
+          "room": "east",
+          "roomTitle": "合成课堂 east",
+          "label": "过渡场次·旧凭证适用",
+          "oldArrivals": 1,
+          "totalArrivals": 1,
+          "firstChecked": 1796364055000,
+          "lastChecked": 1796364055000
+        },
+        {
+          "exhibit": "exhibit-west",
+          "room": "west",
+          "roomTitle": "合成课堂 west",
+          "label": "西翼合成展场",
+          "oldArrivals": 1,
+          "totalArrivals": 2,
+          "firstChecked": 1796364036000,
+          "lastChecked": 1796364036000
+        }
+      ],
+      "oldArrivalCount": 3,
+      "auditThrough": 56,
+      "auditHash": "cbff29c8e4346d8abf1bb483620b7b82599a9b940e30d645d10d65639c4db0d2",
+      "chainA_arrivals": 2,
+      "chainW_arrivals": 1,
+      "oldCounterKnownThrough": {
+        "seq": 15,
+        "head": "85b7ad0d6a5832ae185cab94e4a4a03c5bf4eb881787faae9e0652082e5863c7",
+        "issued": 1796364021000,
+        "expires": 1796364141000,
+        "entryState": "current",
+        "certificateExpires": 1796366000000
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "初始化发行代次为 issuer-1",
+      "ok": true,
+      "detail": {
+        "site": "协作练习工作坊",
+        "publicKey": "MCowBQYDK2VwAyEAntKQvwuYiY2J8mlbtg8j8v5Neksmw4tFIFY/SMMHqAc=",
+        "issuer": "issuer-1",
+        "issuerGeneration": 1
+      }
+    },
+    {
+      "name": "旧凭证由 issuer-1 签发",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "轮换前东翼真实签到成功",
+      "ok": true,
+      "detail": {
+        "exhibit": "exhibit-east",
+        "checkin": "arrival-east-old",
+        "desk": "desk-a",
+        "alias": "46e387bd946b0e70370b55255bfbaa512faddacbc766be227fa6e1e2a9091c57",
+        "seatsLeft": 2
+      }
+    },
+    {
+      "name": "旧状态册由 issuer-1 签发",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "旧公钥柜台核验旧凭证+旧状态册",
+      "ok": true,
+      "detail": {
+        "supportedAt": 1796364021000
+      }
+    },
+    {
+      "name": "早期独立检查点可由 audit 取得",
+      "ok": true,
+      "detail": {
+        "through": 16,
+        "hash": "774f9d7a67a43f943bcf7010e22f16c75cd7532c2913a5ab200d2ad846cdffe2"
+      }
+    },
+    {
+      "name": "轮换前西翼真实签到成功",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更替提案生成第二代资格",
+      "ok": true,
+      "detail": {
+        "succession": "rotation-start",
+        "status": "pending",
+        "generation": 2,
+        "oldIssuer": {
+          "id": "issuer-1",
+          "generation": 1,
+          "fingerprint": "06934826e743f8274a85064261a6c88e0ce32b54130dd8ab345dade3e15fd48f",
+          "publicKey": "MCowBQYDK2VwAyEAntKQvwuYiY2J8mlbtg8j8v5Neksmw4tFIFY/SMMHqAc="
+        },
+        "newIssuer": {
+          "id": "issuer-2",
+          "generation": 2,
+          "publicKey": "MCowBQYDK2VwAyEAVNWt5bYCP3giuhJvyfQ/wtb5TCmnQ1rN0Uh9rUvP6NA=",
+          "fingerprint": "780ab52d01c9de39512ec3b7fddcf19fe88572ee1797e0d72c50115916461654"
+        },
+        "window": {
+          "starts": 1796364045000,
+          "ends": 1796364300000
+        },
+        "note": "工作坊更换课堂凭证与状态册发行密钥，过渡窗口至 06:05:00",
+        "awaiting": "audit"
+      }
+    },
+    {
+      "name": "拒绝:role:rotation-approve-role",
+      "ok": true
+    },
+    {
+      "name": "更替经 audit 独立核准并激活",
+      "ok": true,
+      "detail": {
+        "window": {
+          "starts": 1796364045000,
+          "ends": 1796364300000
+        },
+        "checkpoint": {
+          "seq": 29,
+          "head": "09ab0d5d35864ca5a48fe995bfb8426de6b01084f84c8f995ffb0cb6a4788365"
+        },
+        "approvedBy": "audit"
+      }
+    },
+    {
+      "name": "现行发行资格已切换为 issuer-2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更替后审计哈希链仍一致",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "新窗口凭证由 issuer-2 新资格签发",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "过渡场次用旧凭证真实受理成功",
+      "ok": true,
+      "detail": {
+        "exhibit": "exhibit-transition",
+        "checkin": "arrival-transition-old",
+        "desk": "desk-a",
+        "alias": "46e387bd946b0e70370b55255bfbaa512faddacbc766be227fa6e1e2a9091c57",
+        "seatsLeft": 1
+      }
+    },
+    {
+      "name": "东翼用新凭证真实受理成功",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "西翼用新凭证真实受理成功",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "现行东翼状态册由 issuer-2 签发",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "旧钥柜台经更替链认可新钥签发的凭证与新状态册",
+      "ok": true,
+      "detail": {
+        "state": "successor",
+        "blockers": []
+      }
+    },
+    {
+      "name": "旧凭证经新状态册+旧钥更替链在过渡窗口内可受理",
+      "ok": true,
+      "detail": {
+        "state": "predecessor"
+      }
+    },
+    {
+      "name": "西翼旧凭证同样可经更替链与现行西翼状态册查证",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "早于独立检查点的旧状态册被拒绝",
+      "ok": true,
+      "detail": {
+        "code": "edition_stale",
+        "message": "状态册未生效、已经过期或早于独立保存的检查点"
+      }
+    },
+    {
+      "name": "旧资料柜台明确报告知识边界与 knownThrough",
+      "ok": true,
+      "detail": {
+        "mode": "report",
+        "basis": "pinned-old-key-only",
+        "canAcceptNew": true,
+        "blockers": [],
+        "knownThrough": {
+          "seq": 15,
+          "head": "85b7ad0d6a5832ae185cab94e4a4a03c5bf4eb881787faae9e0652082e5863c7",
+          "issued": 1796364021000,
+          "expires": 1796364141000,
+          "entryState": "current",
+          "certificateExpires": 1796366000000
+        },
+        "evaluatedAt": 1796364072000,
+        "chainLength": 0,
+        "successorKnown": false,
+        "retirementKnown": false,
+        "notice": "材料经持有旧公钥核验为真；最多确认到状态册签发时点 2026-12-04T06:00:21.000Z（流水 15），其状态覆盖至 2026-12-04T06:02:21.000Z。未收到更替链或新材料，不能据此确认此后状态。"
+      }
+    },
+    {
+      "name": "旧状态册超出其覆盖时点后只报告历史、不称当前有效",
+      "ok": true,
+      "detail": {
+        "blockers": [
+          "edition-expired"
+        ],
+        "knownThrough": {
+          "seq": 15,
+          "head": "85b7ad0d6a5832ae185cab94e4a4a03c5bf4eb881787faae9e0652082e5863c7",
+          "issued": 1796364021000,
+          "expires": 1796364141000,
+          "entryState": "current",
+          "certificateExpires": 1796366000000
+        }
+      }
+    },
+    {
+      "name": "伪造旧钥签名的更替文书被拒",
+      "ok": true,
+      "detail": {
+        "code": "succession_chain",
+        "message": "更替文书没有由可信旧发行方签名"
+      }
+    },
+    {
+      "name": "未受更替链授权的密钥签名被拒",
+      "ok": true,
+      "detail": {
+        "code": "signature",
+        "message": "签名与办理材料不匹配，或签名发行方不在可验证信任链中"
+      }
+    },
+    {
+      "name": "窗口结束前旧凭证资格仍为 transition",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "到达窗口边界旧凭证资格收敛为 window-closed（材料状态仍可历史核验）",
+      "ok": true,
+      "detail": {
+        "state": "window-closed",
+        "admissible": false,
+        "blockers": [
+          "succession-window"
+        ],
+        "issuer": {
+          "id": "issuer-1",
+          "generation": 1,
+          "fingerprint": "06934826e743f8274a85064261a6c88e0ce32b54130dd8ab345dade3e15fd48f",
+          "publicKey": "MCowBQYDK2VwAyEAntKQvwuYiY2J8mlbtg8j8v5Neksmw4tFIFY/SMMHqAc="
+        },
+        "window": {
+          "starts": 1796364045000,
+          "ends": 1796364300000,
+          "succession": "rotation-start"
+        },
+        "retirement": null,
+        "message": "已超过更替允许过渡窗口，旧凭证不能再进行新的受理"
+      }
+    },
+    {
+      "name": "西翼旧凭证同步 window-closed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "拒绝:issuer_qualification:late-east-checkin",
+      "ok": true
+    },
+    {
+      "name": "拒绝:issuer_qualification:late-west-checkin",
+      "ok": true
+    },
+    {
+      "name": "离线严格核验在窗口边界拒绝旧凭证新受理",
+      "ok": true,
+      "detail": {
+        "code": "succession_window",
+        "message": "已超过更替允许窗口或新发行方未获授权，旧凭证只保留历史核验"
+      }
+    },
+    {
+      "name": "离线报告模式给出 window-closed 裁决与 knownThrough",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "提前停用影响两个展场、三条旧凭证签到",
+      "ok": true,
+      "detail": {
+        "sites": [
+          "east",
+          "west"
+        ],
+        "exhibits": [
+          {
+            "id": "exhibit-east",
+            "n": 1
+          },
+          {
+            "id": "exhibit-transition",
+            "n": 1
+          },
+          {
+            "id": "exhibit-west",
+            "n": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "拒绝:issuer_retired:retire-again",
+      "ok": true
+    },
+    {
+      "name": "拒绝:issuer_active:retire-active",
+      "ok": true
+    },
+    {
+      "name": "线上现行判断收敛：旧两代凭证 retired，新凭证仍有效",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "拒绝:issuer_qualification:conv-east",
+      "ok": true
+    },
+    {
+      "name": "拒绝:issuer_qualification:conv-transition",
+      "ok": true
+    },
+    {
+      "name": "拒绝:issuer_qualification:conv-west",
+      "ok": true
+    },
+    {
+      "name": "已存签到全部保留且时间/工位不变，现行资格标注收敛",
+      "ok": true,
+      "detail": {
+        "east": [
+          {
+            "id": "arrival-east-new",
+            "checked": 1796364056000,
+            "state": "active"
+          },
+          {
+            "id": "arrival-east-old",
+            "checked": 1796364020000,
+            "state": "retired"
+          }
+        ]
+      }
+    },
+    {
+      "name": "旧凭证证书链与签到证明仍有效且指向 issuer-1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "最终审计哈希链与关系一致",
+      "ok": true,
+      "detail": {
+        "through": 56
+      }
+    },
+    {
+      "name": "早期独立检查点前缀仍可独立验证",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "发行资格台账记录更替与提前停用",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "停用后仍只持旧资料的柜台如实报告已知状态上限",
+      "ok": true,
+      "detail": {
+        "mode": "report",
+        "basis": "pinned-old-key-only",
+        "canAcceptNew": true,
+        "blockers": [],
+        "knownThrough": {
+          "seq": 15,
+          "head": "85b7ad0d6a5832ae185cab94e4a4a03c5bf4eb881787faae9e0652082e5863c7",
+          "issued": 1796364021000,
+          "expires": 1796364141000,
+          "entryState": "current",
+          "certificateExpires": 1796366000000
+        },
+        "evaluatedAt": 1796364121000,
+        "chainLength": 0,
+        "successorKnown": false,
+        "retirementKnown": false,
+        "notice": "材料经持有旧公钥核验为真；最多确认到状态册签发时点 2026-12-04T06:00:21.000Z（流水 15），其状态覆盖至 2026-12-04T06:02:21.000Z。未收到更替链或新材料，不能据此确认此后状态。"
+      }
+    },
+    {
+      "name": "旧钥签名的停用文书可被旧公钥柜台核验并立即收敛裁决",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "完整新材料包在提前停用后同样拒绝旧凭证新受理",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "summary": {
+    "totalChecks": 47,
+    "rotation": "approved-by-audit with signed old-key charter and window [06:00:45,06:05:00)",
+    "oldCredentialsAcceptedDuringTransition": [
+      "arrival-transition-old",
+      "arrival-east-old(before)",
+      "arrival-west-old(before)"
+    ],
+    "rejectedAfterWindow": [
+      "late-east-checkin",
+      "late-west-checkin"
+    ],
+    "rejectedAfterEarlyRetirement": [
+      "conv-east",
+      "conv-transition",
+      "conv-west"
+    ],
+    "survivingArrivals": [
+      "arrival-east-old",
+      "arrival-west-old",
+      "arrival-transition-old",
+      "arrival-east-new",
+      "arrival-west-new"
+    ]
+  }
+}
